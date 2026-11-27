@@ -1,0 +1,106 @@
+/* Mobil Garaj - Araç detayında yatay taşma ve PDF kaydetme eylemleri */
+#carDetailView,
+#carDetailView .detay-hero-kart,
+#carDetailView .detay-grid,
+#carDetailView .detay-grid > *,
+#carDetailView .ekspertiz-karti,
+#carDetailView .ekspertiz-govde,
+#carDetailView .ekspertiz-govde > *,
+#carDetailView .arac-sil-bolumu,
+#carDetailView .detay-ust-bar,
+#carDetailView .detay-sag-aksiyonlar {
+    min-width: 0;
+    max-width: 100%;
+}
+#carDetailView .detay-hero-bilgi,
+#carDetailView .bilgi-karti,
+#carDetailView .ekspertiz-ozet-panel,
+#carDetailView .arac-sil-bilgi {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+#carDetailView .ekspertiz-svg-kutu svg {
+    max-width: 100%;
+    height: auto;
+}
+@media (max-width: 860px) {
+    #carDetailView .detay-grid,
+    #carDetailView .ekspertiz-govde { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    #carDetailView { width: calc(100% - 28px); max-width: calc(100% - 28px); }
+    #carDetailView .detay-sag-aksiyonlar { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+    #carDetailView .detay-sag-aksiyonlar > * { min-width: 0; }
+    #carDetailView .bilgi-listesi li > * { min-width: 0; overflow-wrap: anywhere; }
+    #carDetailView .ekspertiz-tarih-kontrol { max-width: 100%; }
+    #carDetailView .ekspertiz-tarih-kontrol > * { min-width: 0; }
+    #carDetailView .ekspertiz-svg-kutu { min-width: 0; width: 100%; }
+    #carDetailView .ekspertiz-svg-kutu svg { width: min(280px, 100%); height: auto; }
+    #carDetailView .arac-sil-bolumu > * { min-width: 0; max-width: 100%; }
+}
+.mg-pdf-notice {
+    position: fixed;
+    z-index: 2000;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(410px, calc(100vw - 28px));
+    max-height: calc(100dvh - 30px);
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 16px;
+    background: #ffffff;
+    color: #14243e;
+    border: 1px solid #d9e5f5;
+    box-shadow: 0 12px 45px #0b213952;
+    font-family: 'Poppins', sans-serif;
+}
+.mg-pdf-notice strong { display:block; font-size:15px; color:#1e50a2; }
+.mg-pdf-notice p { margin:8px 0 13px; font-size:12px; overflow-wrap:anywhere; }
+.mg-pdf-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.mg-pdf-actions button {
+    flex: 1 1 auto; border:0; border-radius:9px; padding:10px 9px;
+    cursor:pointer; background:#1e50a2; color:#fff; font-size:12px; font-weight:600;
+}
+.mg-pdf-actions button:last-child { background:#eef3fa; color:#1e50a2; }
+
+
+/*
+ * TUM CIHAZLAR ICIN YATAY TASMA DUZELTMESI
+ * Telefon, katlanabilir ekran, tablet, yatay ekran ve masaustunde
+ * gorunum degisirken translateX kullanilmaz. Yatay kayma animasyonu
+ * ara ekran genisliklerinde (861–1024px) viewport'u buyutuyordu.
+ * Kartlari veya sayfa icerigini kirpmak yerine animasyonun asil
+ * tasma nedenini kaldirir. PDF / islevler aynen korunur.
+ */
+.view-section.anim-enter-right,
+.view-section.anim-enter-left {
+    animation: mg-universal-view-fade 0.18s ease-out both;
+    transform: none;
+}
+@keyframes mg-universal-view-fade {
+    from { opacity: 0.01; }
+    to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .view-section.anim-enter-right,
+    .view-section.anim-enter-left {
+        animation: none;
+    }
+}
+/* Genis ekranda iki kolon, dar ekranda tek kolon — icerik tasmasin. */
+#carDetailView .detay-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#carDetailView .ekspertiz-govde {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+}
+#carDetailView .durum-etiketi {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 860px) {
+    #carDetailView .detay-grid,
+    #carDetailView .ekspertiz-govde { grid-template-columns: minmax(0, 1fr); }
+}

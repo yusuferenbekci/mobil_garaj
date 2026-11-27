@@ -1,0 +1,7 @@
+{
+  "appId": "com.mobilgaraj.deneme",
+  "appName": "Mobil Garaj",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "server": { "cleartext": false }
+}

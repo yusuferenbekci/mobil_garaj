@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobil Garaj</title>
+    <link rel="stylesheet" href="css/home-stlye.css">
+    <link rel="stylesheet" href="css/responsive-home.css">
+    <link rel="stylesheet" href="css/vehicle-pdf-mobile.css?v=responsive-all-2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- PDF Oluşturma Kütüphanesi -->
+    <script src="vendor/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <nav class="nav-bar">
+        <h1 onclick="showGarageView()" style="cursor: pointer;">Mobil Garaj</h1>
+        <div class="profil-butonu" id="navProfileBtn" onclick="openProfileView()">
+            <img id="navAvatarImg" class="nav-avatar hidden" alt="Profil">
+            <div id="navAvatarInitials" class="nav-initials">MG</div>
+            <div class="nav-user-meta">
+                <strong id="navUserName">Profil</strong>
+                <span id="navUserRole">Kullanıcı</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. GARAJIM ANA EKRANI -->
+    <main id="garageView" class="view-section active-view">
+        <h1 class="baslik" id="garageMainTitle">Garajım</h1>
+
+        <!-- Dinamik Araç Listesi Alanı (İlk girişte boştur) -->
+        <div id="garageList" class="garaj-liste-kapsayici"></div>
+
+        <!-- Yeni Araba Ekle Butonu -->
+        <div class="yeni-araba" onclick="openAddCarModal()">
+            <h2>Yeni Araba Ekle</h2>&nbsp;&nbsp;<h1>+</h1>
+        </div>
+    </main>
+
+    <!-- 2. ARAÇ DETAY PENCERESİ -->
+    <section id="carDetailView" class="view-section hidden-view">
+        <div class="detay-ust-bar">
+            <button type="button" class="geri-btn" onclick="closeCarDetails()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Garaja Dön</span>
+            </button>
+
+            <div class="detay-sag-aksiyonlar">
+                <button type="button" class="pdf-indir-btn" onclick="downloadCarReportPDF()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>PDF Rapor İndir</span>
+                </button>
+                <span class="plaka-rozet" id="detailPlate">34 ABC 123</span>
+            </div>
+        </div>
+
+        <!-- Üst Özet Kartı -->
+        <div class="detay-hero-kart">
+            <img alt="Araç Görseli" class="detay-gorsel" id="detailImage">
+            <div class="detay-hero-bilgi">
+                <div class="durum-etiketi" id="detailStatus">Bakım Kaydı: Belirtilmedi</div>
+                <h1 id="detailTitle">Araç Başlığı</h1>
+                <p class="alt-ozellik" id="detailSubtitle">Model • Motor • Yakıt • Şanzıman</p>
+                <div class="km-ozet-kutular">
+                    <div class="km-kutu">
+                        <span>Güncel KM</span>
+                        <strong id="detailCurrentKm">0 KM</strong>
+                    </div>
+                    <div class="km-kutu">
+                        <span>Son Bakım</span>
+                        <strong id="detailLastMaint">Belirtilmedi</strong>
+                    </div>
+                    <div class="km-kutu">
+                        <span>Sonraki Hedef</span>
+                        <strong id="detailNextMaint">Belirtilmedi</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alt Bilgi Kartları Grid (Bakım, Teknik Özellikler, Muayene & Sigorta, Kaza Geçmişi) -->
+        <div class="detay-grid" id="detailGridContainer"></div>
+
+        <!-- Ekspertiz Kaporta Şeması Kartı -->
+        <div class="ekspertiz-karti" id="expertiseSection"></div>
+        <!-- Araç Sayfası En Alt: Tehlikeli Bölge / Araç Silme -->
+        <div class="arac-sil-bolumu">
+            <div class="arac-sil-bilgi">
+                <h4>Aracı Sistemden Kaldır</h4>
+                <p>Bu aracı sildiğinizde araca ait tüm bakım, muayene, kaza ve ekspertiz kayıtları kalıcı olarak silinir.</p>
+            </div>
+            <button type="button" class="arac-sil-btn" onclick="openDeleteCarModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                </svg>
+                <span>Aracı Sistemden Sil</span>
+            </button>
+        </div>
+    </section>
+    
+    <!-- 3. PROFİL SAYFASI -->
+    <section id="profileView" class="view-section hidden-view">
+        <div class="detay-ust-bar">
+            <button type="button" class="geri-btn" onclick="showGarageView()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Garaja Dön</span>
+            </button>
+            <button type="button" class="cikis-btn" onclick="logoutUser()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Çıkış Yap</span>
+            </button>
+        </div>
+
+        <div class="profil-kart-kapsayici">
+            <!-- Sol Profil Kimlik Kartı -->
+            <div class="profil-ana-kart">
+                <div class="profil-avatar-alani" onclick="document.getElementById('avatarFileInput').click()" title="Profil fotoğrafını değiştir">
+                    <img id="profilePageAvatar" class="profil-buyuk-avatar hidden" alt="Profil Fotoğrafı">
+                    <div id="profilePageInitials" class="profil-buyuk-initials">MG</div>
+                    <span class="avatar-degistir-rozet">Fotoğraf Değiştir</span>
+                </div>
+                <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+
+                <span class="rol-etiket-pill" id="profileRoleBadge">Normal Kullanıcı</span>
+                <h2 id="profileDisplayName">Kullanıcı Adı</h2>
+                <p id="profileDisplayEmail">ornek@mail.com</p>
+
+                <div class="profil-istatistikler">
+                    <div class="stat-kutu">
+                        <strong id="statCarCount">0</strong>
+                        <span>Kayıtlı Araç</span>
+                    </div>
+                    <div class="stat-kutu">
+                        <strong id="statMaintCount">0</strong>
+                        <span>Bakım Kaydı</span>
+                    </div>
+                    <div class="stat-kutu">
+                        <strong id="statAccCount">0</strong>
+                        <span>Kaza Kaydı</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Ayarlar & Tema Kartı -->
+            <div class="profil-ayarlar-kart">
+                <h3>Hesap & Görünüm Ayarları</h3>
+
+                <div class="form-grup" style="margin-bottom: 18px;">
+                    <label for="profileNameInput">Ad Soyad / Galeri Adı</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="profileNameInput" placeholder="Adınız veya galeri adı">
+                        <button type="button" class="mini-kaydet-btn" onclick="saveProfileName()">Kaydet</button>
+                    </div>
+                </div>
+
+                <div class="form-grup">
+                    <label>Uygulama Teması</label>
+                    <div class="tema-secenekler">
+                        <button type="button" class="tema-btn" data-theme="blue" onclick="changeTheme('blue')">
+                            <span class="tema-renk" style="background:#1e50a2;"></span>
+                            Klasik Mavi
+                        </button>
+                        <button type="button" class="tema-btn" data-theme="dark" onclick="changeTheme('dark')">
+                            <span class="tema-renk" style="background:#0f172a;"></span>
+                            Koyu Mod
+                        </button>
+                        <button type="button" class="tema-btn" data-theme="emerald" onclick="changeTheme('emerald')">
+                            <span class="tema-renk" style="background:#0f766e;"></span>
+                            Zümrüt Yeşili
+                        </button>
+                        <button type="button" class="tema-btn" data-theme="navy" onclick="changeTheme('navy')">
+                            <span class="tema-renk" style="background:#1e293b;"></span>
+                            Gece Antrasit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. YENİ ARAÇ EKLEME MODALI -->
+    <div class="modal-overlay" id="addCarModal" onclick="closeModalOnBackdrop(event, 'addCarModal')">
+        <div class="modal-kutu">
+            <div class="modal-baslik">
+                <h2>Yeni Araç Ekle</h2>
+                <button type="button" class="modal-kapat" onclick="closeAddCarModal()">&times;</button>
+            </div>
+            <p class="modal-aciklama">Marka ve model seçerek kayıtlı motor seçeneklerini görebilirsiniz. Bazı modellerin motor/yıl bilgisi eksik olabilir; motoru elle ekleme seçeneği de vardır.</p>
+
+            <form id="addCarForm" onsubmit="handleAddCar(event)">
+                <div class="form-satir-iki">
+                    <div class="form-grup">
+                        <label for="carBrand">Marka</label>
+                        <select id="carBrand" onchange="onBrandChange()" required>
+                            <option value="">Marka Seçiniz...</option>
+                        </select>
+                    </div>
+                    <div class="form-grup">
+                        <label for="carModel">Model</label>
+                        <select id="carModel" onchange="onModelChange()" disabled required>
+                            <option value="">Önce Marka Seçin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-satir-iki">
+                    <div class="form-grup">
+                        <label for="carYear">Model Yılı</label>
+                        <select id="carYear" onchange="onYearChange()" disabled required>
+                            <option value="">Önce Model Seçin</option>
+                        </select>
+                    </div>
+                    <div class="form-grup">
+                        <label for="carEngine">Motor Seçeneği</label>
+                        <select id="carEngine" onchange="onEngineChange()" disabled required>
+                            <option value="">Önce Model Seçin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="manualEngineFields" class="form-satir-iki hidden">
+                    <div class="form-grup">
+                        <label for="carEngineManual">Motor Adı (elle giriş)</label>
+                        <input type="text" id="carEngineManual" maxlength="120" placeholder="Örn: 1.6 TDI" autocomplete="off">
+                    </div>
+                    <div class="form-grup">
+                        <label for="carPowerManual">Beygir Gücü (HP, isteğe bağlı)</label>
+                        <input type="number" id="carPowerManual" min="1" max="3000" step="0.1" placeholder="Örn: 110">
+                    </div>
+                </div>
+                <p id="catalogStatus" class="catalog-status" role="status" aria-live="polite"></p>
+
+                <div class="form-satir-iki">
+                    <div class="form-grup">
+                        <label for="carTransmission">Şanzıman</label>
+                        <select id="carTransmission" required>
+                            <option value="">Şanzıman Seçiniz...</option>
+                            <option value="Manuel">Manuel</option>
+                            <option value="Otomatik">Otomatik</option>
+                            <option value="Yarı Otomatik">Yarı Otomatik</option>
+                        </select>
+                    </div>
+                    <div class="form-grup">
+                        <label for="carFuel">Yakıt Türü (Otomatik Algılanır)</label>
+                        <input type="text" id="carFuel" placeholder="Motor seçince otomatik dolar" readonly required maxlength="60">
+                    </div>
+                </div>
+
+                <div class="form-satir-iki">
+                    <div class="form-grup">
+                        <label for="carKm">Güncel Kilometre</label>
+                        <input type="number" id="carKm" placeholder="Örn: 84500" min="0" required>
+                    </div>
+                    <div class="form-grup">
+                        <label for="carPlate">Plaka</label>
+                        <input type="text" id="carPlate" placeholder="Örn: 28 TR 881" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="modal-kaydet-btn" id="saveCarBtn">
+                    AI ile Kasa Tanımla ve Garaja Ekle
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. BAKIM KAYDI GİRME MODALI -->
+    <div class="modal-overlay" id="maintModal" onclick="closeModalOnBackdrop(event, 'maintModal')">
+        <div class="modal-kutu">
+            <div class="modal-baslik">
+                <h2>Bakım Kaydı Ekle / Güncelle</h2>
+                <button type="button" class="modal-kapat" onclick="closeMaintModal()">&times;</button>
+            </div>
+            <p class="modal-aciklama" id="maintModalCarTitle">Aynı bakım türü tekrar girilirse mevcut kaydın üzerine yazılır; yeni türler listenin en altına eklenir.</p>
+
+            <form id="maintForm" onsubmit="handleSaveMaintenance(event)">
+                <div class="form-grup" style="margin-bottom: 14px;">
+                    <label for="maintType">Yapılan Bakım Türü</label>
+                    <select id="maintType" required>
+                        <option value="Periyodik Yağ & Filtre Bakımı">Periyodik Yağ & Filtre Bakımı</option>
+                        <option value="Ağır Bakım (Triger Seti & Devirdaim)">Ağır Bakım (Triger Seti & Devirdaim)</option>
+                        <option value="Şanzıman Yağı Bakımı">Şanzıman Yağı Bakımı</option>
+                        <option value="Fren Balatası / Disk Değişimi">Fren Balatası / Disk Değişimi</option>
+                        <option value="Buji / Ateşleme Sistemi Bakımı">Buji / Ateşleme Sistemi Bakımı</option>
+                        <option value="Akü Değişimi">Akü Değişimi</option>
+                        <option value="Lastik Değişimi & Balans">Lastik Değişimi & Balans</option>
+                        <option value="Klima Gazı & Polen Bakımı">Klima Gazı & Polen Bakımı</option>
+                    </select>
+                </div>
+
+                <div class="form-satir-iki">
+                    <div class="form-grup">
+                        <label for="maintDate">Bakım Tarihi</label>
+                        <input type="date" id="maintDate" required>
+                    </div>
+                    <div class="form-grup">
+                        <label for="maintKm">Bakım Yapılan KM</label>
+                        <input type="number" id="maintKm" placeholder="Örn: 55000" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-grup" style="margin-bottom: 14px;">
+                    <label for="maintNote">İşlem Notu (Opsiyonel)</label>
+                    <input type="text" id="maintNote" placeholder="Örn: 5W-30 tam sentetik yağ ve filtre seti">
+                </div>
+
+                <button type="submit" class="modal-kaydet-btn">
+                    Bakım Bilgisini Kaydet
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. MUAYENE & SİGORTA TARİHLERİ MODALI -->
+    <div class="modal-overlay" id="docModal" onclick="closeModalOnBackdrop(event, 'docModal')">
+        <div class="modal-kutu">
+            <div class="modal-baslik">
+                <h2>Muayene & Sigorta Tarihleri</h2>
+                <button type="button" class="modal-kapat" onclick="closeDocModal()">&times;</button>
+            </div>
+            <p class="modal-aciklama">Aracınızın yapılan son muayene ve sigorta tarihlerini girin.</p>
+
+            <form id="docForm" onsubmit="handleSaveDocuments(event)">
+                <div class="form-grup" style="margin-bottom: 14px;">
+                    <label for="docInspectionDate">TÜVTÜRK Araç Muayene Tarihi</label>
+                    <input type="date" id="docInspectionDate">
+                </div>
+                <div class="form-satir-iki">
+                    <div class="form-grup">
+                        <label for="docInsuranceDate">Zorunlu Trafik Sigortası Tarihi</label>
+                        <input type="date" id="docInsuranceDate">
+                    </div>
+                    <div class="form-grup">
+                        <label for="docKaskoDate">Kasko Poliçe Tarihi</label>
+                        <input type="date" id="docKaskoDate">
+                    </div>
+                </div>
+
+                <button type="submit" class="modal-kaydet-btn">
+                    Tarihleri Kaydet
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. KAZA KAYDI MODALI -->
+    <div class="modal-overlay" id="accidentModal" onclick="closeModalOnBackdrop(event, 'accidentModal')">
+        <div class="modal-kutu">
+            <div class="modal-baslik">
+                <h2>Kaza / Hasar Kaydı Ekle</h2>
+                <button type="button" class="modal-kapat" onclick="closeAccidentModal()">&times;</button>
+            </div>
+            <p class="modal-aciklama">Kaza tarihini ve hasar / işlem açıklamasını ekleyin.</p>
+
+            <form id="accidentForm" onsubmit="handleSaveAccident(event)">
+                <div class="form-grup" style="margin-bottom: 14px;">
+                    <label for="accDate">Kaza Tarihi</label>
+                    <input type="date" id="accDate" required>
+                </div>
+
+                <div class="form-grup" style="margin-bottom: 14px;">
+                    <label for="accDescription">Kaza & İşlem Açıklaması</label>
+                    <textarea id="accDescription" rows="3" placeholder="Örn: Sağ ön çamurluk sürtme kaynaklı boyandı, far değişti." required></textarea>
+                </div>
+
+                <button type="submit" class="modal-kaydet-btn" id="saveAccidentBtn">
+                    Kaza Kaydını Oluştur
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. ARAÇ SİLME ONAY MODALI -->
+    <div class="modal-overlay" id="deleteCarModal" onclick="closeModalOnBackdrop(event, 'deleteCarModal')">
+        <div class="modal-kutu" style="max-width: 460px;">
+            <div class="modal-baslik">
+                <h2 style="color: #dc2626;">Aracı Silmek İstediğinize Emin misiniz?</h2>
+                <button type="button" class="modal-kapat" onclick="closeDeleteCarModal()">&times;</button>
+            </div>
+            <p class="modal-aciklama" id="deleteCarModalText">
+                Bu işlem geri alınamaz. Araca ait tüm geçmiş kayıtlar kalıcı olarak silinecektir.
+            </p>
+            <div class="sil-modal-aksiyonlar">
+                <button type="button" class="modal-iptal-btn" onclick="closeDeleteCarModal()">Vazgeç</button>
+                <button type="button" class="sil-onay-btn" id="confirmDeleteCarBtn" onclick="handleDeleteActiveCar()">
+                    Evet, Kalıcı Olarak Sil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sağ Alt Yüzen Yapay Zeka Butonu -->
+    <button type="button" class="ai-fab-btn" id="aiFabBtn" onclick="toggleChat()" aria-label="Mobil Garaj Asistanı Aç">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </button>
+
+    <!-- Yapay Zeka Sohbet Penceresi -->
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div class="ai-header-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Garaj AI Asistan</span>
+            </div>
+            <button type="button" class="ai-close-btn" onclick="toggleChat()" aria-label="Sohbeti Kapat">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="ai-chat-body" id="aiChatBody">
+            <div class="chat-row bot-row">
+                <div class="bot-avatar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                        <circle cx="12" cy="5" r="2"></circle>
+                        <path d="M12 7v4"></path>
+                        <line x1="8" y1="16" x2="8" y2="16"></line>
+                        <line x1="16" y1="16" x2="16" y2="16"></line>
+                    </svg>
+                </div>
+                <div class="chat-bubble bot-bubble">
+                    Merhaba! Garajın ve araçlarla ilgili ne öğrenmek istersin?
+                </div>
+            </div>
+        </div>
+
+        <form class="ai-chat-footer" onsubmit="sendMessage(event)">
+            <input type="text" id="aiChatInput" placeholder="Bir şeyler yazın..." autocomplete="off">
+            <button type="submit" class="ai-send-btn" aria-label="Gönder">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <script src="ai-assistant-core.js?v=3"></script>
+    <script src="session.js"></script>
+    <script src="backend-config.js"></script>
+    <script src="app-config.js"></script>
+    <script src="connection-state.js"></script>
+    <script src="app.js?v=ai-baglam-3"></script>
+</body>
+</html>

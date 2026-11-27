@@ -1,0 +1,20 @@
+{
+  "name": "mobil-garaj-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobil Garaj Android Capacitor test app",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "android:debug": "cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/core": "8.6.2",
+    "html2pdf.js": "0.10.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2"
+  }
+}

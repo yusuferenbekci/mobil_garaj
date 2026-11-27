@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f5c"><title>Mobil Garaj</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:linear-gradient(150deg,#0b254c,#194f9c);color:#fff;font:15px system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+main{max-width:390px;width:100%;text-align:center;padding:30px 18px}h1{font-size:28px;margin:10px 0 12px}p{line-height:1.55;color:#dbeafe}button{background:#fff;border:0;border-radius:12px;padding:14px 24px;font-weight:700;color:#123c76;font-size:15px;margin-top:15px;cursor:pointer}button[hidden]{display:none}.logo{width:80px;height:80px;margin:auto;border:2px solid #a4d6ff;border-radius:23px;display:grid;place-items:center;background:#ffffff16;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain;display:block}.logo-fallback{display:none;font-size:23px;font-weight:800;letter-spacing:1px;color:#fff}.logo.no-image .logo-fallback{display:block}.logo.no-image img{display:none}.sub{font-size:12px;opacity:.75}
+</style></head><body><main><div class="logo" aria-label="Mobil Garaj uygulama logosu"><img src="images/app-logo.png" alt="Mobil Garaj logosu" onerror="this.parentElement.classList.add('no-image')"><span class="logo-fallback" aria-hidden="true">MG</span></div>
+<h1>Mobil Garaj</h1><p id="status" role="status" aria-live="polite">Bağlantı kontrol ediliyor…</p>
+<button id="retry" hidden type="button">Tekrar dene</button>
+<p class="sub" id="foot">İnternet bağlantısı gereklidir.</p></main>
+<script src="backend-config.js"></script><script src="session.js"></script><script src="app-config.js"></script>
+<script>
+(function(){
+ "use strict";
+ const status=document.getElementById("status"),retry=document.getElementById("retry");
+ let running=false, cancel=null;
+ const pause=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
+ function display(msg,button){status.textContent=msg;retry.hidden=!button;}
+ async function check(){
+   if(running) return;
+   running=true;retry.hidden=true;
+   const base=window.MobilGarajMobile?.serverUrl;
+   if(!base){display("Uygulamanın sunucu adresi ayarlanmamış. Güncel APK sürümünü yükleyin.",true);running=false;return;}
+   const start=Date.now();let attempt=0;
+   while(Date.now()-start<90000){
+     if(navigator.onLine===false){display("İnternet bağlantısı gerekli. Wi-Fi veya mobil veriyi açın.",true);break;}
+     attempt++;
+     display(attempt===1?"Sunucuya bağlanılıyor…":"Sunucu hazırlanıyor, bağlantı yeniden deneniyor…",false);
+     const controller=new AbortController();cancel=controller;
+     const timeout=setTimeout(()=>controller.abort(),13000);
+     try{
+       const res=await fetch(base+"/api/health",{method:"GET",cache:"no-store",signal:controller.signal});
+       if(!res.ok)throw new Error("HTTP "+res.status);
+       const data=await res.json(); if(data.ok!==true)throw new Error("Geçersiz yanıt");
+       location.replace(window.MobilGarajSession?.hasSession?.()?"home.html":"login.html");return;
+     }catch(_){if(navigator.onLine===false){display("İnternet bağlantısı gerekli. Wi-Fi veya mobil veriyi açın.",true);break;}}
+     finally{clearTimeout(timeout);cancel=null;}
+     await pause(Math.min(1800+attempt*450,4500));
+   }
+   if(navigator.onLine!==false && retry.hidden)display("Sunucuya şu anda ulaşılamıyor. Biraz sonra tekrar deneyin.",true);
+   running=false;
+ }
+ retry.addEventListener("click",check);
+ window.addEventListener("online",()=>{if(!running)check();});
+ window.addEventListener("offline",()=>{if(cancel)cancel.abort();display("İnternet bağlantısı gerekli. Wi-Fi veya mobil veriyi açın.",true);});
+ check();
+})();
+</script></body></html>

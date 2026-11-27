@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobil Garaj - Giriş Yap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/login-style.css">
+    <link rel="stylesheet" href="css/responsive-login.css">
+</head>
+<body>
+
+    <div class="auth-card">
+        <!-- Kayan Hap Animasyonlu Sekme Değiştirici -->
+        <div class="tab-switcher">
+            <div class="tab-indicator" id="tabIndicator"></div>
+            <button type="button" class="tab-btn active" id="tabLogin" onclick="switchMode('login')">Giriş Yap</button>
+            <button type="button" class="tab-btn" id="tabRegister" onclick="switchMode('register')">Hesap Oluştur</button>
+        </div>
+
+        <div id="authAlert" class="auth-alert hidden"></div>
+
+        <!-- GİRİŞ YAP FORMU -->
+        <form id="loginForm" class="auth-form slide-in-left" onsubmit="handleAuth(event, 'login')">
+            <h1 class="form-title">Tekrar Hoş Geldin</h1>
+
+            <div class="form-group">
+                <label for="loginEmail">Mail Adresi</label>
+                <input type="email" id="loginEmail" placeholder="ornek@mail.com" required>
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="loginPassword">Şifre</label>
+                </div>
+                <div class="input-wrapper">
+                    <input type="password" id="loginPassword" class="password-input" placeholder="••••••••" required>
+                    <button type="button" class="toggle-password" onclick="togglePass('loginPassword', this)" aria-label="Şifreyi Göster">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="loginSubmitBtn">Giriş Yap</button>
+
+            <p class="bottom-text">
+                Hesabın yok mu? <a href="#" onclick="switchMode('register'); return false;">Hesap Oluştur</a>
+            </p>
+        </form>
+
+        <!-- HESAP OLUŞTUR FORMU -->
+        <form id="registerForm" class="auth-form hidden" onsubmit="handleAuth(event, 'register')">
+            <h1 class="form-title">Garajını Oluştur</h1>
+
+            <!-- Rol Seçimi -->
+            <div class="form-group">
+                <label>Hesap Türü</label>
+                <div class="role-selector">
+                    <label class="role-option active" id="roleUserCard" onclick="selectRegisterRole('user')">
+                        <input type="radio" name="regRole" value="user" checked>
+                        <strong>Normal Kullanıcı</strong>
+                        <span>Bireysel araç takibi</span>
+                    </label>
+                    <label class="role-option" id="roleDealerCard" onclick="selectRegisterRole('dealer')">
+                        <input type="radio" name="regRole" value="dealer">
+                        <strong>Galerici</strong>
+                        <span>Portföy & ekspertiz</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="regName" id="regNameLabel">Ad Soyad</label>
+                <input type="text" id="regName" placeholder="Adınız ve soyadınız" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">Mail Adresi</label>
+                <input type="email" id="regEmail" placeholder="ornek@mail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Şifre</label>
+                <div class="input-wrapper">
+                    <input type="password" id="regPassword" class="password-input" placeholder="En az 10 karakter" minlength="10" required>
+                    <button type="button" class="toggle-password" onclick="togglePass('regPassword', this)" aria-label="Şifreyi Göster">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="regSubmitBtn">Hesap Oluştur</button>
+
+            <p class="bottom-text">
+                Zaten hesabın var mı? <a href="#" onclick="switchMode('login'); return false;">Giriş Yap</a>
+            </p>
+        </form>
+    </div>
+    <script src="session.js"></script>
+    <script>if (location.pathname.endsWith("/login.html") && window.MobilGarajSession.hasSession()) location.replace("home.html");</script>
+    <script src="app.js"></script>
+</body>
+</html>

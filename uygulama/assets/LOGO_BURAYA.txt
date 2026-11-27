@@ -1,0 +1,1 @@
+Uygulama logosu ZIP paketine eklenmemistir. LOGO_EKLE_VE_APK_YAP.bat calistirarak bilgisayarinizdaki PNG/JPG logoyu secin. Gercek resmi ve lisans haklarini kontrol edin.

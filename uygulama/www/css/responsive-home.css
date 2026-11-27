@@ -1,0 +1,606 @@
+/*
+ * Mobil Garaj - Responsive uyumluluk katmanı
+ * Yalnızca tablet/telefon ekranlarında devreye girer.
+ * Orijinal görünüm, masaüstü CSS'i ve JavaScript işlemleri değiştirilmemiştir.
+ */
+
+@media (max-width: 1024px) {
+    /* İçeriklerin esneyebilmesi ve dar pencerede kesilmemesi */
+    #carDetailView,
+    #profileView {
+        width: calc(100% - 40px);
+    }
+
+    .araba-kart {
+        width: calc(100% - 40px);
+    }
+
+    .araba-bilgi,
+    .detay-hero-bilgi,
+    .profil-kart-kapsayici > *,
+    .detay-grid > *,
+    .ekspertiz-govde > * {
+        min-width: 0;
+    }
+
+    .araba-bilgi h1,
+    .detay-hero-bilgi h1,
+    .alt-ozellik,
+    .kart-alt-ozellik,
+    .profil-ana-kart h2,
+    .profil-ana-kart p {
+        overflow-wrap: anywhere;
+    }
+
+    .ekspertiz-svg-kutu svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 860px) {
+    /* Mevcut tek sütunlu tablet düzenini tamamlar */
+    .araba-kart,
+    .detay-hero-kart {
+        gap: 20px;
+    }
+
+    .araba-gorsel,
+    .detay-gorsel {
+        width: min(100%, 420px);
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 310 / 175;
+        object-fit: contain;
+    }
+
+    .araba-bilgi,
+    .detay-hero-bilgi {
+        width: 100%;
+        min-width: 0;
+        text-align: center;
+    }
+
+    .kart-ozet-kutular,
+    .km-ozet-kutular {
+        justify-content: center;
+    }
+
+    .detay-sag-aksiyonlar {
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .ekspertiz-svg-kutu {
+        min-width: 0;
+    }
+
+    .profil-kart-kapsayici,
+    .detay-grid {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Üst alan: mevcut logo ve profil butonu yerinde kalır */
+    .nav-bar {
+        min-height: 70px;
+        height: auto;
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .nav-bar h1 {
+        margin: 0;
+        min-width: 0;
+        font-size: clamp(20px, 5.5vw, 26px);
+        line-height: 1.2;
+    }
+
+    .profil-butonu {
+        flex: 0 1 auto;
+        max-width: 55%;
+        min-width: 0;
+        height: 48px;
+        margin: 0;
+        padding: 5px 9px 5px 5px;
+        gap: 7px;
+    }
+
+    .nav-avatar,
+    .nav-initials {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+    }
+
+    .nav-user-meta {
+        min-width: 0;
+    }
+
+    .nav-user-meta strong {
+        max-width: 100%;
+        font-size: 12px;
+    }
+
+    .nav-user-meta span {
+        font-size: 10px;
+    }
+
+    .baslik {
+        font-size: clamp(29px, 8vw, 36px);
+        line-height: 1.18;
+        margin: 24px 14px 12px;
+        text-align: center;
+    }
+
+    /* Garaj kartları: dikey görsel + bilgi düzeni */
+    .araba-kart {
+        width: calc(100% - 28px);
+        margin: 10px auto 16px;
+        padding: 18px 16px;
+        border-radius: 18px;
+        gap: 16px;
+    }
+
+    .araba-gorsel {
+        width: 100%;
+        max-width: 360px;
+        aspect-ratio: 310 / 175;
+        height: auto;
+        padding: 7px;
+    }
+
+    .araba-bilgi h1 {
+        font-size: clamp(20px, 5.8vw, 26px);
+        line-height: 1.3;
+    }
+
+    .kart-alt-ozellik {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 14px;
+    }
+
+    .kart-ozet-kutular,
+    .km-ozet-kutular {
+        width: 100%;
+        gap: 9px;
+    }
+
+    .ozet-kutu,
+    .km-kutu {
+        flex: 1 1 135px;
+        min-width: 0;
+        padding: 10px 12px;
+    }
+
+    .ozet-kutu strong,
+    .km-kutu strong {
+        overflow-wrap: anywhere;
+        font-size: 14px;
+    }
+
+    .yeni-araba {
+        width: min(300px, calc(100% - 28px));
+        min-height: 70px;
+        margin: 22px 0 48px;
+    }
+
+    /* Araç detay ve profil içerikleri */
+    #carDetailView,
+    #profileView {
+        width: calc(100% - 28px);
+        padding: 18px 0 90px;
+    }
+
+    .detay-ust-bar {
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .detay-ust-bar > .geri-btn,
+    .detay-ust-bar > .cikis-btn {
+        justify-content: center;
+    }
+
+    .detay-sag-aksiyonlar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+    }
+
+    .pdf-indir-btn {
+        justify-content: center;
+        text-align: center;
+        padding: 10px 12px;
+        font-size: 12px;
+        min-width: 0;
+    }
+
+    .plaka-rozet {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        padding: 6px 10px;
+        min-width: 0;
+        max-width: 160px;
+        overflow-wrap: anywhere;
+        text-align: center;
+    }
+
+    .detay-hero-kart {
+        padding: 18px 16px;
+        gap: 16px;
+        border-radius: 18px;
+    }
+
+    .detay-gorsel {
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+        aspect-ratio: 310 / 175;
+    }
+
+    .detay-hero-bilgi h1 {
+        font-size: clamp(21px, 5.8vw, 27px);
+        line-height: 1.3;
+    }
+
+    .alt-ozellik {
+        font-size: 13px;
+        line-height: 1.55;
+        margin-bottom: 14px;
+    }
+
+    .detay-grid {
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .bilgi-karti {
+        padding: 17px 16px;
+    }
+
+    .kart-baslik {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .kart-baslik h3 {
+        font-size: 15.5px;
+        overflow-wrap: anywhere;
+    }
+
+    .rozet-mavi,
+    .rozet-gri,
+    .rozet-yesil,
+    .rozet-turuncu {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .bilgi-listesi li {
+        font-size: 12.5px;
+        gap: 10px;
+    }
+
+    .bilgi-listesi li span,
+    .bilgi-listesi li strong {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .bilgi-listesi li span {
+        flex: 1 1 45%;
+    }
+
+    .bilgi-listesi li strong {
+        flex: 1 1 45%;
+    }
+
+    .bakim-satir,
+    .kaza-item-ust {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .bakim-satir-sol {
+        flex: 1 1 145px;
+        min-width: 0;
+    }
+
+    .bakim-satir-sag {
+        flex: 0 1 auto;
+    }
+
+    /* Ekspertiz şeması aynı kalır, sadece ekranla birlikte küçülür */
+    .ekspertiz-karti {
+        padding: 17px 14px;
+        border-radius: 18px;
+    }
+
+    .ekspertiz-ust-baslik h3 {
+        font-size: 16px;
+    }
+
+    .ekspertiz-tarih-kontrol {
+        width: 100%;
+    }
+
+    .ekspertiz-tarih-kontrol input[type="date"] {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .ekspertiz-govde {
+        gap: 18px;
+    }
+
+    .ekspertiz-svg-kutu {
+        padding: 14px 8px;
+        width: 100%;
+    }
+
+    .ekspertiz-svg-kutu svg {
+        width: min(280px, 100%);
+        height: auto;
+    }
+
+    .ekspertiz-legend {
+        gap: 10px 16px;
+    }
+
+    .legend-item {
+        font-size: 12.5px;
+    }
+
+    .arac-sil-bolumu {
+        padding: 17px 15px;
+        gap: 14px;
+    }
+
+    .arac-sil-btn {
+        max-width: 100%;
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .profil-ana-kart,
+    .profil-ayarlar-kart {
+        padding: 22px 16px;
+    }
+
+    .profil-ana-kart p {
+        max-width: 100%;
+    }
+
+    .profil-istatistikler {
+        gap: 6px;
+    }
+
+    .stat-kutu {
+        min-width: 0;
+        padding: 9px 5px;
+    }
+
+    .stat-kutu span {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .tema-secenekler {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .tema-btn {
+        min-width: 0;
+        padding: 10px;
+        gap: 7px;
+        font-size: 12px;
+        text-align: left;
+    }
+
+    .profil-ayarlar-kart .form-grup > div[style*="display: flex"] input {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    /* Formlar tek sütun; içerik ve fonksiyonlar aynı */
+    .modal-overlay {
+        padding: 10px;
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+
+    .modal-kutu {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 20px 16px;
+        border-radius: 20px;
+    }
+
+    .modal-baslik h2 {
+        font-size: 19px;
+        line-height: 1.35;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .modal-kapat {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .form-satir-iki {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .form-satir-iki > *,
+    .form-grup {
+        min-width: 0;
+    }
+
+    /* iOS'ta otomatik zoom olmaması için 16px form yazıları */
+    .form-grup input,
+    .form-grup select,
+    .form-grup textarea,
+    .ai-chat-footer input,
+    .ekspertiz-tarih-kontrol input[type="date"] {
+        font-size: 16px;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .form-grup input,
+    .form-grup select {
+        min-height: 46px;
+    }
+
+    .modal-kaydet-btn,
+    .mini-kaydet-btn,
+    .modal-iptal-btn,
+    .sil-onay-btn {
+        min-height: 44px;
+    }
+
+    .sil-modal-aksiyonlar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    /* Fotoğraf büyütme penceresi */
+    .lightbox-icerik {
+        width: 100%;
+        max-width: calc(100vw - 20px);
+        max-height: calc(100dvh - 20px);
+        padding: 18px 12px 12px;
+        overflow: hidden;
+    }
+
+    .lightbox-sahne {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .lightbox-icerik img {
+        max-width: 100%;
+        max-height: 65dvh;
+    }
+
+    .lightbox-nav-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .lightbox-alt-bar {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Sağ alt sohbet, dar ekranda taşmadan açılır */
+    .ai-fab-btn {
+        right: 14px;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        width: 54px;
+        height: 54px;
+    }
+
+    .ai-chat-window {
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+        right: 10px;
+        bottom: calc(78px + env(safe-area-inset-bottom));
+        height: min(600px, calc(100dvh - 105px));
+        max-height: calc(100dvh - 105px);
+        border-radius: 18px;
+    }
+
+    .ai-chat-header {
+        padding: 13px 14px;
+    }
+
+    .ai-chat-footer {
+        padding: 10px;
+    }
+
+    .ai-chat-footer input {
+        min-width: 0;
+    }
+
+    .chat-bubble {
+        max-width: calc(100% - 46px);
+        overflow-wrap: anywhere;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-bar {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .nav-bar h1 {
+        font-size: 19px;
+    }
+
+    .profil-butonu {
+        max-width: 52%;
+    }
+
+    .araba-kart,
+    .detay-hero-kart {
+        padding: 14px 12px;
+    }
+
+    .pdf-indir-btn {
+        font-size: 11px;
+        padding: 9px 8px;
+    }
+
+    .plaka-rozet {
+        font-size: 11px;
+        max-width: 128px;
+    }
+
+    .tema-secenekler {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ekspertiz-tarih-kontrol .mini-kaydet-btn {
+        flex: 1 0 auto;
+    }
+}
+
+@media (max-height: 480px) and (max-width: 920px) {
+    .modal-overlay {
+        align-items: flex-start;
+        overflow-y: auto;
+    }
+
+    .modal-kutu {
+        max-height: none;
+    }
+
+    .ai-chat-window {
+        bottom: 8px;
+        height: calc(100dvh - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+}
